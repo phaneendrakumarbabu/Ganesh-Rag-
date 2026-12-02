@@ -1,0 +1,94 @@
+{
+  "run_id": "run_2ff4b787",
+  "timestamp": "2026-09-28 18:47:50 UTC",
+  "split": "validation",
+  "num_queries": 12,
+  "config_hash": "dbce66244a29",
+  "rows": [
+    {
+      "method": "Dense only",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 3.7,
+      "p95_ms": 5.21
+    },
+    {
+      "method": "BM25 only",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 1.15,
+      "p95_ms": 2.07
+    },
+    {
+      "method": "Dense + BM25",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 4.22,
+      "p95_ms": 5.06
+    },
+    {
+      "method": "+ RRF",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 3.57,
+      "p95_ms": 5.0
+    },
+    {
+      "method": "+ Cross-Encoder",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 3.79,
+      "p95_ms": 5.23
+    }
+  ]
+}

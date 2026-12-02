@@ -1,0 +1,1 @@
+{"id":"qa_006","question":"Which OpenAPI endpoint retrieves user lists?","ground_truth":"GET /api/users returns an array of User objects containing id and name.","source_type":"code","source_paper":null,"filepath":"openapi.json","page":null,"section":null,"expected_sources":["[Source: openapi.json#L1-L30]"],"reviewed":true,"status":"accepted"}

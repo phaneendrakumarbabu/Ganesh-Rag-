@@ -1,0 +1,94 @@
+{
+  "run_id": "run_01a9cd40",
+  "timestamp": "2026-10-07 03:41:30 UTC",
+  "split": "validation",
+  "num_queries": 12,
+  "config_hash": "dbce66244a29",
+  "rows": [
+    {
+      "method": "Dense only",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 3.64,
+      "p95_ms": 9.58
+    },
+    {
+      "method": "BM25 only",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 1.15,
+      "p95_ms": 1.71
+    },
+    {
+      "method": "Dense + BM25",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 3.78,
+      "p95_ms": 6.63
+    },
+    {
+      "method": "+ RRF",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 3.6,
+      "p95_ms": 5.2
+    },
+    {
+      "method": "+ Cross-Encoder",
+      "mrr": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "context_precision": {
+        "mean": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0
+      },
+      "faithfulness": 0.0,
+      "citation_accuracy": 0.0,
+      "p50_ms": 3.38,
+      "p95_ms": 5.44
+    }
+  ]
+}

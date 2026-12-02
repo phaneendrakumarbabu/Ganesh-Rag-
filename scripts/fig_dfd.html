@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fig 2. Detailed Data Flow Diagram (DFD)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    color: #0f172a;
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding: 32px;
+    width: 1440px;
+    height: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .header {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header .badge {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    background: #f5f3ff;
+    color: #7c3aed;
+    border: 1px solid #ddd6fe;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .dfd-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    margin-top: 18px;
+    margin-bottom: 14px;
+  }
+
+  /* Section Tracks */
+  .track {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 20px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+  }
+  .track-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .track-blue { color: #0284c7; }
+  .track-purple { color: #7c3aed; }
+
+  /* Flow Row */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* DFD Elements */
+  .entity-box {
+    background: #f8fafc;
+    border: 2px solid #0284c7;
+    border-radius: 8px;
+    padding: 10px 10px;
+    min-width: 120px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .entity-box h3 { font-size: 10px; font-weight: 700; color: #0f172a; font-family: 'JetBrains Mono', monospace; }
+  .entity-box p { font-size: 8px; color: #64748b; margin-top: 2px; }
+
+  .process-circle {
+    background: #ffffff;
+    border: 2px solid #6366f1;
+    border-radius: 8px;
+    padding: 10px 10px;
+    min-width: 130px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.1);
+  }
+  .process-num { font-size: 8px; font-family: 'JetBrains Mono', monospace; color: #4f46e5; font-weight: 700; margin-bottom: 2px; }
+  .process-title { font-size: 10px; font-weight: 700; color: #0f172a; }
+  .process-desc { font-size: 8px; color: #475569; margin-top: 2px; }
+
+  .datastore-box {
+    background: #ecfdf5;
+    border-left: 4px solid #059669;
+    border-right: 1px solid #a7f3d0;
+    border-top: 1px solid #a7f3d0;
+    border-bottom: 1px solid #a7f3d0;
+    border-radius: 4px;
+    padding: 8px 10px;
+    min-width: 130px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .datastore-id { font-size: 8px; font-family: 'JetBrains Mono', monospace; color: #059669; font-weight: 700; }
+  .datastore-title { font-size: 10px; font-weight: 700; color: #065f46; }
+
+  /* Flow arrows */
+  .flow-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #64748b;
+    text-align: center;
+    min-width: 42px;
+  }
+  .arrow-line {
+    width: 100%;
+    height: 2px;
+    background: #94a3b8;
+    position: relative;
+    margin: 4px 0;
+  }
+  .arrow-line::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid #0284c7;
+  }
+
+  .parallel-split {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Grounded Verification Decision Diamond */
+  .decision-diamond {
+    background: #faf5ff;
+    border: 2px solid #a855f7;
+    border-radius: 8px;
+    padding: 10px 12px;
+    min-width: 150px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(168, 85, 247, 0.12);
+  }
+  .decision-diamond h4 { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: #6b21a8; font-weight: 700; }
+  .decision-diamond p { font-size: 8px; color: #7e22ce; margin-top: 2px; }
+
+  .caption {
+    font-size: 11px;
+    color: #64748b;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>
+      Fig. 2. Detailed Data Flow Diagram (DFD)
+      <span class="badge">INGESTION · FUSION · VERIFICATION</span>
+    </h1>
+    <p style="font-size: 11px; color: #64748b; margin-top: 2px; font-family: 'JetBrains Mono', monospace;">
+      Offline Ingestion Flow & Online Query Grounded Verification Cycle
+    </p>
+  </div>
+  <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748b;">
+    Kalasalingam Academy of Research and Education
+  </div>
+</div>
+
+<div class="dfd-container">
+  <!-- Track 1: Offline Ingestion -->
+  <div class="track">
+    <div class="track-label track-blue">
+      <span>&bull; Pipeline 1: Offline Ingestion Data Flow (§IV-A1)</span>
+      <span style="font-size: 9px; color: #64748b; font-weight: normal;">Source Code, OpenAPI Specs & Research PDFs</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="entity-box">
+        <h3>External Corpus</h3>
+        <p>Git Repositories, ZIP Archives, 2-Column PDFs</p>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Raw bytes</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="process-circle">
+        <div class="process-num">1.0 Ingestion Reader</div>
+        <div class="process-title">ReaderManager</div>
+        <div class="process-desc">Magic bytes validation & security gate</div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Clean files</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="process-circle" style="border-color: #0284c7;">
+        <div class="process-num" style="color: #0284c7;">2.0 Syntactic Chunking</div>
+        <div class="process-title">Tree-sitter AST</div>
+        <div class="process-desc">C<sub>1</sub>...C<sub>n</sub> function/class boundaries</div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Chunks {C<sub>i</sub>}</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="parallel-split">
+        <div class="process-circle" style="padding: 6px 10px; min-width: 140px; border-color: #059669;">
+          <div class="process-num" style="color: #059669;">2.1 EmbedderManager</div>
+          <div class="process-title" style="font-size: 10px;">all-MiniLM-L6-v2</div>
+        </div>
+        <div class="process-circle" style="padding: 6px 10px; min-width: 140px; border-color: #d97706;">
+          <div class="process-num" style="color: #d97706;">2.2 BM25 Tokenizer</div>
+          <div class="process-title" style="font-size: 10px;">Stemmed Vocabulary</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Vectors & Inverted Lists</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="parallel-split">
+        <div class="datastore-box">
+          <div class="datastore-id">D1 / Qdrant HNSW</div>
+          <div class="datastore-title">Dense Vector DB</div>
+        </div>
+        <div class="datastore-box" style="border-left-color: #d97706; border-right-color: #fde68a; border-top-color: #fde68a; border-bottom-color: #fde68a; background: #fffbeb;">
+          <div class="datastore-id" style="color: #d97706;">D2 / BM25s Index</div>
+          <div class="datastore-title" style="color: #92400e;">Sparse Lexical Store</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track 2: Online Query & Verification -->
+  <div class="track">
+    <div class="track-label track-purple">
+      <span>&bull; Pipeline 2: Online Query & Grounded Verification Data Flow (§IV-A2)</span>
+      <span style="font-size: 9px; color: #64748b; font-weight: normal;">REST Payload &rarr; RRF Fusion &rarr; Bounded Verification Loop</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="entity-box" style="border-color: #7c3aed;">
+        <h3 style="color: #7c3aed;">Customer Query</h3>
+        <p>REST API Request (React UI)</p>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Payload</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="process-circle" style="border-color: #7c3aed;">
+        <div class="process-num" style="color: #7c3aed;">3.0 Orchestration</div>
+        <div class="process-title">LangGraph Engine</div>
+        <div class="process-desc">Parallel search dispatch</div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Query vector</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="process-circle" style="border-color: #0284c7;">
+        <div class="process-num" style="color: #0284c7;">4.0 Rank Fusion</div>
+        <div class="process-title">RRF (k=60)</div>
+        <div class="process-desc">&sum; 1/(k+rank)</div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Top 30 Candidates</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="process-circle" style="border-color: #6366f1;">
+        <div class="process-num" style="color: #6366f1;">5.0 Cross-Encoder</div>
+        <div class="process-title">bge-reranker-large</div>
+        <div class="process-desc">Joint-attention score &ge; 0.35</div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Top 5 Chunks</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="process-circle">
+        <div class="process-num">6.0 Generator</div>
+        <div class="process-title">GeneratorManager</div>
+        <div class="process-desc">Ollama Llama 3.2 / OpenAI</div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Draft Answer</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="decision-diamond">
+        <h4>7.0 Groundedness?</h4>
+        <p>Claim NLI Entailment</p>
+        <div style="font-size: 8px; color: #dc2626; font-weight: 600; margin-top: 4px;">&larr; Fail: Bounded Retry Loop</div>
+        <div style="font-size: 8px; color: #059669; font-weight: 600; margin-top: 2px;">Pass &rarr;</div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Verified</span>
+        <div class="arrow-line"></div>
+      </div>
+
+      <div class="entity-box" style="border-color: #059669; min-width: 150px; background: #ecfdf5;">
+        <h3 style="color: #059669;">Verified SSE Stream</h3>
+        <p style="color: #047857; font-weight: 600;">#L{start}-L{end} Line Citations</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="caption">
+  Fig. 2. Detailed Data Flow Diagram (DFD) depicting ingestion processing, dual hybrid retrieval fusion, and verified generation loops with bounded retry.
+</div>
+
+</body>
+</html>

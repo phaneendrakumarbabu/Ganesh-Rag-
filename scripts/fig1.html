@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fig 1. Overall System Architecture</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    color: #0f172a;
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding: 32px;
+    width: 1440px;
+    height: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .header {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .title-group h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-group h1 span.pill {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    background: #f0f9ff;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .header p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .main-canvas {
+    display: grid;
+    grid-template-columns: 280px 1fr 300px;
+    gap: 20px;
+    flex: 1;
+    margin-top: 20px;
+    margin-bottom: 16px;
+  }
+
+  /* Cards */
+  .panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  .panel-title {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .badge-code { color: #0284c7; background: #f0f9ff; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .badge-purple { color: #7c3aed; background: #f5f3ff; border: 1px solid #ddd6fe; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .badge-green { color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .badge-amber { color: #d97706; background: #fffbeb; border: 1px solid #fde68a; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+
+  /* Ingestion Column */
+  .step-node {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 11px;
+    transition: all 0.2s ease;
+  }
+  .step-node .node-title {
+    font-weight: 600;
+    color: #0f172a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .step-node p {
+    color: #475569;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .arrow-down {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    margin: -4px 0;
+  }
+
+  /* Center Column: Core Engine */
+  .center-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .managers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .manager-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .manager-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0284c7;
+    margin-bottom: 4px;
+  }
+  .manager-impl {
+    font-size: 10px;
+    color: #334155;
+    line-height: 1.3;
+    font-weight: 500;
+  }
+  .manager-impl span {
+    color: #64748b;
+    display: block;
+    font-size: 9px;
+  }
+
+  .engine-pipeline {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pipeline-stage {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .stage-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0284c7;
+  }
+  .stage-content {
+    font-size: 10px;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .formula-pill {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #4338ca;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* Dual Storage row */
+  .storage-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .storage-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .storage-icon {
+    font-size: 20px;
+  }
+  .storage-info h4 {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  .storage-info p {
+    font-size: 9px;
+    color: #64748b;
+  }
+
+  /* Right Column: Groundedness & Output */
+  .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .verify-card {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 10px;
+  }
+  .verify-card h4 {
+    color: #059669;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip-preview {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #059669;
+    color: #047857;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+    box-shadow: 0 1px 2px rgba(5,150,105,0.1);
+  }
+
+  .caption {
+    font-size: 11px;
+    color: #64748b;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title-group">
+    <h1>
+      Fig. 1. Overall Modular System Architecture
+      <span class="pill">AST-AWARE HYBRID RAG</span>
+    </h1>
+    <p>Tree-sitter AST Parser · Dual Indexing (Qdrant + BM25s) · RRF Fusion (k=60) · Cross-Encoder · LangGraph</p>
+  </div>
+  <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748b;">
+    Kalasalingam Academy of Research and Education
+  </div>
+</div>
+
+<div class="main-canvas">
+  <!-- Left: Ingestion Pipeline -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. Ingestion Pipeline</span>
+      <span class="badge-code">Offline Stream</span>
+    </div>
+
+    <div class="step-node">
+      <div class="node-title">
+        <span>Repository / Doc Reader</span>
+        <span class="badge-code">ReaderManager</span>
+      </div>
+      <p>MIME & magic bytes validation (b"PK\x03\x04"), zip-bomb cap (100:1), safe traversal check.</p>
+    </div>
+
+    <div class="arrow-down">&darr;</div>
+
+    <div class="step-node" style="border-color: #bae6fd; background: #f0f9ff;">
+      <div class="node-title">
+        <span style="color: #0284c7;">Tree-sitter AST Chunker</span>
+        <span class="badge-code">ChunkerManager</span>
+      </div>
+      <p>Polyglot AST decomposition: Python, TS, Go, Rust, Java. Slices functions & classes: C[start:end] == source.</p>
+    </div>
+
+    <div class="arrow-down">&darr;</div>
+
+    <div class="step-node">
+      <div class="node-title">
+        <span>Geometric PDF Parser</span>
+        <span class="badge-purple">2-Column Layout</span>
+      </div>
+      <p>Detects reading order, headers/footers, LaTeX math ($...$), and bibliographic isolation.</p>
+    </div>
+
+    <div class="arrow-down">&darr;</div>
+
+    <div class="step-node" style="border-color: #a7f3d0; background: #ecfdf5;">
+      <div class="node-title">
+        <span style="color: #059669;">Dense Vector Embedder</span>
+        <span class="badge-green">EmbedderManager</span>
+      </div>
+      <p>Generates 384d vectors using all-MiniLM-L6-v2 / BAAI/bge-large-en-v1.5 with metadata tagging.</p>
+    </div>
+  </div>
+
+  <!-- Center: Swappable Managers & Retrieval Engine -->
+  <div class="center-column">
+    <!-- Managers row -->
+    <div class="panel" style="padding: 12px;">
+      <div class="panel-title" style="margin-bottom: 8px;">
+        <span>Swappable Manager Abstraction Layer (§III-B)</span>
+        <span class="badge-code">Decoupled Architecture</span>
+      </div>
+      <div class="managers-grid">
+        <div class="manager-box">
+          <div class="manager-name">ReaderManager</div>
+          <div class="manager-impl">LlamaIndex & Native<span>ZIP, PDF, OpenAPI 3.x</span></div>
+        </div>
+        <div class="manager-box">
+          <div class="manager-name">ChunkerManager</div>
+          <div class="manager-impl">Tree-sitter AST<span>Function & Class slicing</span></div>
+        </div>
+        <div class="manager-box">
+          <div class="manager-name">EmbedderManager</div>
+          <div class="manager-impl">HuggingFace / Ollama<span>all-MiniLM / BAAI-bge</span></div>
+        </div>
+        <div class="manager-box">
+          <div class="manager-name">RetrieverManager</div>
+          <div class="manager-impl">Hybrid Qdrant + BM25<span>RRF k=60 Fusion</span></div>
+        </div>
+        <div class="manager-box">
+          <div class="manager-name">GeneratorManager</div>
+          <div class="manager-impl">Ollama Local / OpenAI<span>Llama 3.2, GPT-4o</span></div>
+        </div>
+        <div class="manager-box">
+          <div class="manager-name">EvaluationManager</div>
+          <div class="manager-impl">Ragas Framework<span>MRR, Faithfulness, NLI</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dual Store -->
+    <div class="storage-row">
+      <div class="storage-box">
+        <div class="storage-icon">&target;</div>
+        <div class="storage-info">
+          <h4>Qdrant Vector DB</h4>
+          <p>HNSW Cosine index · 384/1024-dim · Collection isolated</p>
+        </div>
+      </div>
+      <div class="storage-box">
+        <div class="storage-icon">&para;</div>
+        <div class="storage-info">
+          <h4>BM25s Sparse Index</h4>
+          <p>Okapi BM25 · Sub-ms exact lexical & identifier matching</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-stage Retrieval & LangGraph -->
+    <div class="engine-pipeline">
+      <div class="panel-title" style="border:none; padding:0;">
+        <span>Multi-Stage Hybrid Retrieval & LangGraph Workflow (§IV-A)</span>
+        <span class="badge-amber">Online Query Loop</span>
+      </div>
+
+      <div class="pipeline-stage">
+        <div class="stage-label">1. Dual Retrieval</div>
+        <div class="stage-content">
+          <span style="font-weight: 600; color: #0f172a;">Qdrant Dense (Top 50)</span>
+          <span style="color:#94a3b8; font-weight: bold;">&parallel;</span>
+          <span style="font-weight: 600; color: #0f172a;">BM25s Sparse (Top 50)</span>
+        </div>
+      </div>
+
+      <div class="pipeline-stage">
+        <div class="stage-label">2. Rank Fusion</div>
+        <div class="stage-content">
+          <div class="formula-pill">RRF(d) = &sum; 1 / (60 + rank(d))</div>
+          <span style="color:#64748b; font-size:9.5px;">Unifies dense & lexical rankings without weight tuning</span>
+        </div>
+      </div>
+
+      <div class="pipeline-stage">
+        <div class="stage-label">3. Reranker</div>
+        <div class="stage-content">
+          <span style="color:#7c3aed; font-weight:700;">BAAI/bge-reranker-large</span>
+          <span style="color:#64748b; font-size:9.5px;">Cross-attention candidate re-scoring (Top 30 &rarr; Top 5)</span>
+        </div>
+      </div>
+
+      <div class="pipeline-stage">
+        <div class="stage-label">4. Confidence Gate</div>
+        <div class="stage-content">
+          <span style="color:#059669; font-weight: 600;">Score &ge; 0.35 &rarr; Context Assembly</span>
+          <span style="color:#dc2626; font-weight: 600; margin-left:auto;">Score &lt; 0.35 &rarr; Neutral Refusal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: LangGraph & Grounded Generation -->
+  <div class="panel right-column">
+    <div class="panel-title">
+      <span>3. Grounded Generation</span>
+      <span class="badge-green">Zero Hallucination</span>
+    </div>
+
+    <div class="step-node" style="border-color: #c7d2fe; background: #eef2ff;">
+      <div class="node-title">
+        <span style="color: #4338ca;">LangGraph Orchestrator</span>
+        <span class="badge-purple">State Graph</span>
+      </div>
+      <p>Coordinates context token budgeting, prompt injection, SSE streaming, and validation states.</p>
+    </div>
+
+    <div class="arrow-down">&darr;</div>
+
+    <div class="step-node">
+      <div class="node-title">
+        <span>GeneratorManager (LLM)</span>
+        <span class="badge-amber">Ollama / OpenAI</span>
+      </div>
+      <p>Generates draft response strictly bounded by top-5 retrieved AST/paper evidence.</p>
+    </div>
+
+    <div class="arrow-down">&darr;</div>
+
+    <div class="verify-card">
+      <h4>&check; Groundedness Verification</h4>
+      <p style="color:#334155; line-height: 1.4;">
+        Claim-level NLI entailment against cited contexts. Intercepts draft answer:
+      </p>
+      <div style="margin-top: 6px; font-size: 9px; color: #1e293b;">
+        &bull; <strong>Verified:</strong> Emit validated line citations<br>
+        &bull; <strong>Ungrounded:</strong> Bounded retry loop (adjusts depth)
+      </div>
+      <div class="chip-preview">[Source: src/auth/service.py#L41-L57]</div>
+    </div>
+
+    <div class="arrow-down">&darr;</div>
+
+    <div class="step-node" style="border-color: #bae6fd; background: #f0f9ff;">
+      <div class="node-title">
+        <span style="color: #0284c7;">Client UI & Citations</span>
+        <span class="badge-code">React 18 SPA</span>
+      </div>
+      <p>Interactive green citation chips with live code gutter scroll-to and PDF page bounding boxes.</p>
+    </div>
+  </div>
+</div>
+
+<div class="caption">
+  Fig. 1. Overall system architecture of the modular RAG based customer support agent, depicting decoupled managers, dual hybrid retrieval, and grounded verification loop.
+</div>
+
+</body>
+</html>

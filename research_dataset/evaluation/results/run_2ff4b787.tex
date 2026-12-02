@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Ablation of Retrieval Stages on validation Split}
+\label{tab:ablation_run_2ff4b787}
+\begin{tabular}{lccccc}
+\toprule
+Method & MRR & P@K & Faithfulness & CitAcc & p50/p95 (ms) \\
+\midrule
+Dense only & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 3.7 / 5.2 \\
+BM25 only & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 1.1 / 2.1 \\
+Dense + BM25 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 4.2 / 5.1 \\
++ RRF & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 3.6 / 5.0 \\
++ Cross-Encoder & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 3.8 / 5.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
